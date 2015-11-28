@@ -22,16 +22,20 @@ Go in the parent dir:
 
 Create a new maven project:
 
-`mvn -B archetype:generate \
+```
+mvn -B archetype:generate \
   -DarchetypeGroupId=org.apache.maven.archetypes \
   -DgroupId=spreadsheetwrapper.test \
-  -DartifactId=swtest`
+  -DartifactId=swtest
+```
 
 A new dir swtest should have been created.
 
 ### The POM
 Edit swtest/pom.xml and add the following dependencies:
-`...
+
+```xml
+...
 <dependencies>
         <dependency>
                 <artifactId>spreadsheetwrapper</artifactId>
@@ -45,10 +49,13 @@ Edit swtest/pom.xml and add the following dependencies:
         </dependency>
        ...
 <dependencies>
+```
 
 ### The main class 
 Edit swtest/src/main/java/spreadsheetwrapper/test/App.java and replace its contents by:
-`package spreadsheetwrapper.test;
+
+```java
+package spreadsheetwrapper.test;
 
 import java.io.File;
 import java.util.logging.Logger;
@@ -76,20 +83,27 @@ public class App {
 		newSheet.setText(0, 0, "First text");
 		documentWriter.saveAs(new File("test.ods"));
 	}
-}`
+}
+```
 
 ### The test class 
 Edit swtest/src/testjava/spreadsheetwrapper/test/AppTest.java and insert a new import:
-`import com.github.jferard.spreadsheetwrapper.SpreadsheetException;`
+
+```java
+import com.github.jferard.spreadsheetwrapper.SpreadsheetException;
+```
 
 Then replace the testApp method contents by:
-`    /**
+
+```java
+    /**
      * Rigourous Test :-)
      */
     public void testApp() throws SpreadsheetException
     {
         App.createSimpleDocument();
-    }`
+    }
+```
 
 ## Run
 type:
