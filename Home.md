@@ -14,6 +14,4 @@ Meaning that, with the same code, you can:
 * You have to merge new code with legacy code based on jxl, and you have to limit the dependencies. The new code will use spreadsheetwrapper/jxl, and when you get rid of the legacy code, you simplty switch from spreadsheetwrapper/jxl to spreadsheetwrapper/poi.
 
 ## And now...
-Look at the:
-
-https://github.com/jferard/spreadsheetwrapper/wiki/Quick-start
+Look at the [Quick start](https://github.com/jferard/spreadsheetwrapper/wiki/Quick-start)
