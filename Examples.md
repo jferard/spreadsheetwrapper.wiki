@@ -11,6 +11,16 @@ final SpreadsheetWriter newSheet = documentWriter
 newSheet.setText(0, 0, "First text");
 documentWriter.saveAs(factory.createNewFile(System.getProperty("java.io.tmpdir"), "createsimpledocument"));
 ```
+# Without the DocumentFactoryManager
+A few lines to create a simple document:
+```java
+final SpreadsheetDocumentFactory factory = OdsOdfdomDocumentFactory.create(Logger.getAnonymousLogger());
+final SpreadsheetDocumentWriter documentWriter = factory.create();
+final SpreadsheetWriter newSheet = documentWriter
+		.addSheet("first_sheet");
+newSheet.setText(0, 0, "First text");
+documentWriter.saveAs(factory.createNewFile(System.getProperty("java.io.tmpdir"), "createsimpledocument"));
+```
 
 # Using a DataWrapper
 A DataWrapper may contain any kind of data (an Iterable<CSVRecord> from commons CSV, a ResultSet, anything). You can write a DataWrapper contents on a spreadsheet with the ```writeDataFrom``` method:
